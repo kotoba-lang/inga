@@ -1,0 +1,136 @@
+; Pure Kotoba S-form Companion Ontology for kotoba-lang/inga
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology kotoba.lang.ingaconsensusplane.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:verification-state :confirmed)
+  (:as-of "2026-12-16")
+  (:authority "kotoba-lang/inga")
+  (:iri-base "https://itonami.cloud/ns/inga-consensus-plane#")
+  (:imports ["lang/ontology-as-code.kotoba" "west-manifest/docs/process-cycle/ontology/oac/governance-core.kotoba" "itonami/ontology/oac-keisan-shushu.kotoba"])
+
+  (class :inga-consensus-plane/ConsensusReplica
+    (:extends [:kotoba/Resource])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :confirmed)
+    (:primary-key :inga-consensus-plane/entityId)
+    (:required [:inga-consensus-plane/entityId :inga-consensus-plane/replicaVersion :inga-consensus-plane/buildTimestamp :inga-consensus-plane/isLive :inga-consensus-plane/packSizeBytes])
+    (:invariant "Every state transition on the consensus plane must have a traceable causal chain from source kotoba through compilation to execution.")
+    (:meaning "governing-principle"))
+
+  (class :inga-consensus-plane/QuorumVote
+    (:extends [:kotoba/Resource])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :confirmed)
+    (:primary-key :inga-consensus-plane/entityId)
+    (:required [:inga-consensus-plane/entityId :inga-consensus-plane/voteRound :inga-consensus-plane/voteTimestamp :inga-consensus-plane/isSigned :inga-consensus-plane/voteWeight])
+    (:invariant "No state change is committed unless the number of signed votes meets or exceeds the configured quorum for the current epoch.")
+    (:meaning "enforcement-boundary"))
+
+  (class :inga-consensus-plane/NativeActor
+    (:extends [:kotoba/Resource])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :confirmed)
+    (:primary-key :inga-consensus-plane/entityId)
+    (:required [:inga-consensus-plane/entityId :inga-consensus-plane/actorVersion :inga-consensus-plane/buildTimestamp :inga-consensus-plane/isDeployed :inga-consensus-plane/executionCost])
+    (:invariant "A kotoba artifact may only be deployed if its provenance record asserts isReproducible=true and the build hash matches the locked manifest.")
+    (:meaning "validation-constraint"))
+
+  (class :inga-consensus-plane/KotobaProvenance
+    (:extends [:kotoba/Resource])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :confirmed)
+    (:primary-key :inga-consensus-plane/entityId)
+    (:required [:inga-consensus-plane/entityId :inga-consensus-plane/sourcePath :inga-consensus-plane/wasmPath :inga-consensus-plane/provenanceTimestamp :inga-consensus-plane/isReproducible])
+    (:invariant "All native prefix operations accepted by the oracle are totally ordered; no two replicas may observe a different ordering of the same prefix")
+    (:meaning "total-order-guarantee"))
+
+  (class :inga-consensus-plane/NetworkEvidence
+    (:extends [:kotoba/Resource])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :confirmed)
+    (:primary-key :inga-consensus-plane/entityId)
+    (:required [:inga-consensus-plane/entityId :inga-consensus-plane/evidenceDate :inga-consensus-plane/nodeCount :inga-consensus-plane/runDurationMs :inga-consensus-plane/isVerified])
+    (:invariant "Actor execution cost is metered in fuel units; any actor exceeding its declared executionCost budget is rejected before consensus.")
+    (:meaning "resource-meter"))
+
+  (class :inga-consensus-plane/PrefixOracle
+    (:extends [:kotoba/Resource])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :confirmed)
+    (:primary-key :inga-consensus-plane/entityId)
+    (:required [:inga-consensus-plane/entityId :inga-consensus-plane/oracleVersion :inga-consensus-plane/lastUpdated :inga-consensus-plane/isActive :inga-consensus-plane/orderingPrecision])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "A deterministic oracle that validates and orders native prefix operations before consensus."))
+
+  (relation :inga-consensus-plane/replicaCastVote
+    (:from :inga-consensus-plane/ConsensusReplica)
+    (:to :inga-consensus-plane/QuorumVote)
+    (:foreign-key :inga-consensus-plane/entityId))
+
+  (relation :inga-consensus-plane/actorDeployedOnReplica
+    (:from :inga-consensus-plane/NativeActor)
+    (:to :inga-consensus-plane/ConsensusReplica)
+    (:foreign-key :inga-consensus-plane/entityId))
+
+  (relation :inga-consensus-plane/provenanceCoversActor
+    (:from :inga-consensus-plane/KotobaProvenance)
+    (:to :inga-consensus-plane/NativeActor)
+    (:foreign-key :inga-consensus-plane/entityId))
+
+  (relation :inga-consensus-plane/evidenceFromNetworkRun
+    (:from :inga-consensus-plane/NetworkEvidence)
+    (:to :inga-consensus-plane/ConsensusReplica)
+    (:foreign-key :inga-consensus-plane/entityId))
+
+  (relation :inga-consensus-plane/oracleOrdersPrefixForReplica
+    (:from :inga-consensus-plane/PrefixOracle)
+    (:to :inga-consensus-plane/ConsensusReplica)
+    (:foreign-key :inga-consensus-plane/entityId))
+
+  (cross-relation :inga-consensus-plane/ingaConsensusPlaneToRepositoryAnchor
+    (:from :inga-consensus-plane/ConsensusReplica)
+    (:target-ontology "west-manifest.governance-core")
+    (:to :gov/RepositoryAnchor)
+    (:foreign-key :inga-consensus-plane/repositoryAnchorId))
+
+  (cross-relation :inga-consensus-plane/ingaConsensusPlaneToCanonicalParent
+    (:from :inga-consensus-plane/ConsensusReplica)
+    (:target-ontology "itonami.oac.keisan.shushu")
+    (:to :oac/SekaiShushuDomain)
+    (:foreign-key :inga-consensus-plane/canonicalTargetId))
+
+  (action :inga-consensus-plane/promote-replica-to-live
+    (:target :inga-consensus-plane/ConsensusReplica)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Marks a consensus replica as live and eligible to participate in quorum voting."))
+
+  (action :inga-consensus-plane/record-quorum-vote
+    (:target :inga-consensus-plane/QuorumVote)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Records a new signed vote for a consensus round, validating signature against the prefix oracle."))
+
+  (action :inga-consensus-plane/deploy-native-actor
+    (:target :inga-consensus-plane/NativeActor)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Deploys a compiled WASM actor onto a consensus replica, verifying provenance and reproducibility."))
+
+  (action :inga-consensus-plane/archive-network-evidence
+    (:target :inga-consensus-plane/NetworkEvidence)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Archives a completed network run's evidence bundle and marks it as verified."))
+
+  (action :inga-consensus-plane/rotate-prefix-oracle
+    (:target :inga-consensus-plane/PrefixOracle)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Advances the prefix oracle to a new version, re-validating all pending prefix operations."))
+
+)

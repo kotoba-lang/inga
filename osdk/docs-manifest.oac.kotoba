@@ -1,0 +1,54 @@
+; Markdown Documentation OaC Manifest for kotoba-lang/inga
+; Metadata + SHA-256 index only (full-text-held: false, ADR-0093 safe).
+
+(ontology kotoba.lang.ingaconsensusplane.docs
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:authority "kotoba-lang/inga")
+  (:imports ["lang/ontology-as-code.kotoba" "west-manifest/docs/process-cycle/ontology/oac/governance-core.kotoba"])
+  (:md-count 7)
+  (:full-text-held false)
+
+  (instance :gov/DocumentationArtifact :md/doc-1
+    (:md/path "AGENTS.md")
+    (:md/role :doc)
+    (:md/bytes 1174)
+    (:md/sha256 "0727ab665f3cce28a69b51bdb0511fc40c9eecf6bbd2efdbc887aa00e71d5d62"))
+
+  (instance :gov/DocumentationArtifact :md/doc-2
+    (:md/path "README.md")
+    (:md/role :readme)
+    (:md/bytes 56597)
+    (:md/sha256 "b6a5963d68d410895840a234e0a8d3723de7608370817c2be552805512ddcdf2"))
+
+  (instance :gov/DocumentationArtifact :md/doc-3
+    (:md/path "docs/native-live.md")
+    (:md/role :doc)
+    (:md/bytes 5585)
+    (:md/sha256 "b9132e90e0129d851a1f823edd15fafa6a24b0587002c546834452b0a520c0da"))
+
+  (instance :gov/DocumentationArtifact :md/doc-4
+    (:md/path "docs/native-prefix.md")
+    (:md/role :doc)
+    (:md/bytes 3928)
+    (:md/sha256 "9dd73cc78e24b8acff974fb5f019dec228c8d7f9af19e27d883f26203da97b41"))
+
+  (instance :gov/DocumentationArtifact :md/doc-5
+    (:md/path "docs/stack-architecture.md")
+    (:md/role :spec)
+    (:md/bytes 2656)
+    (:md/sha256 "aabe2f9cdf6adac55c912512a024e48e00610974d46c391f37c7aefb0775ebb3"))
+
+  (instance :gov/DocumentationArtifact :md/doc-6
+    (:md/path "hermes/README.md")
+    (:md/role :readme)
+    (:md/bytes 1286)
+    (:md/sha256 "1379f2f010a38ea8eff14ba6c0587ca0cd979bb069ca33a41642d9eb7b58adf2"))
+
+  (instance :gov/DocumentationArtifact :md/doc-7
+    (:md/path "hermes/profiles/inga-consensus-maint/SOUL.md")
+    (:md/role :doc)
+    (:md/bytes 4793)
+    (:md/sha256 "bd4e4a7f9ae2813a912acfcca459ffcaee897a83f9d4bf1d7f84e086730d9d9d"))
+
+)
