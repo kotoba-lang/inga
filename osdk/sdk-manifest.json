@@ -1,0 +1,94 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.kotoba-lang-inga-v1",
+  "ontologyApiName": "kotobaLangInga",
+  "ontologySha256": "5f05eb3c693194d3502cfcda714abec53bf693b72eb0d5e042ca881c143b7256",
+  "ontologyMetadataSha256": "09afe9617a495d04792e012f07a41d8a43f981bfa77358d8230638aec17be1c5",
+  "sdkTreeSha256": "910a636afc4895ee1d7c479752011ae52907028ece6460a61cfc3604b8abb889",
+  "fileCount": 21,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "40ff340648b501348344588aa71275f2fc07c1d13647834a64aab0a245fde804"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "55070c26a627dabe37039f1752135baf9d0f18f80a00ed18269e2acfeefff62a"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "a5a4963a356d3ea0dc27f6980bfaa93f09c0cca43f2b66b6a8bd6dda25e735c4"
+    },
+    {
+      "path": "sdk/ontology/actions/archiveNetworkEvidence.ts",
+      "sha256": "88ae3316ed41213150e04e849a65dbb314caf97ccb5708ce02259d9bcc3dff71"
+    },
+    {
+      "path": "sdk/ontology/actions/deployNativeActor.ts",
+      "sha256": "660b853c322775c6312c428b757a9518df0de306b09e203a1ad44048de016e08"
+    },
+    {
+      "path": "sdk/ontology/actions/promoteReplicaToLive.ts",
+      "sha256": "8d2cf63296f8b5604f52f26ebac731c7507d4b8a688c99b5fed3556e694d9751"
+    },
+    {
+      "path": "sdk/ontology/actions/recordQuorumVote.ts",
+      "sha256": "577c7f548af3722f4bd3c987f27e5f6a158d0619dce5d66d8bf8ba4a8049ce8e"
+    },
+    {
+      "path": "sdk/ontology/actions/rotatePrefixOracle.ts",
+      "sha256": "208d9e0adda8adeb57f8e348f2bb878572106337cef72cae636e60eb9c26d617"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "ac53fde8353c9801d02af7d3d3bfeb11ad11ae20d715e847a3bde7fb8a24ea8b"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "e7ed17b490b345a6bf1588c103c0cc153c268ee1125ef309ff978659f090bc81"
+    },
+    {
+      "path": "sdk/ontology/objects/ConsensusReplica.ts",
+      "sha256": "5dee4c6d2e5f2eaf36e4d2f7831e6a387794af41c1a0bea8a275fbc56c2e59d0"
+    },
+    {
+      "path": "sdk/ontology/objects/KotobaProvenance.ts",
+      "sha256": "1c2e11a9362bb7fc5c1c7d9d7f5418010ad0ff1952c0e968b78f355a7313852b"
+    },
+    {
+      "path": "sdk/ontology/objects/NativeActor.ts",
+      "sha256": "1c1e2f9354aae6f2b2a5efd041ac0373164598cb7e0b4f034be169e0e046fcd4"
+    },
+    {
+      "path": "sdk/ontology/objects/NetworkEvidence.ts",
+      "sha256": "5f0a502aa7d023dea86644a8d479fd3a32931327a84f04c75fd8ab4ec29ac880"
+    },
+    {
+      "path": "sdk/ontology/objects/PrefixOracle.ts",
+      "sha256": "229e8788eeaa4d6c748c2b363f841dc04521fccce925b2928ca00bf3ce19ad92"
+    },
+    {
+      "path": "sdk/ontology/objects/QuorumVote.ts",
+      "sha256": "16a0eed1d8552cbc7c0a34d159306e36a06a21549443773d688ce90452cf62d6"
+    },
+    {
+      "path": "sdk/ontology/objects/RepositoryAnchor.ts",
+      "sha256": "2ab848f1521a0c84d5c416213113992384aa951a1c2a3be1d06c63a3cc8e1446"
+    },
+    {
+      "path": "sdk/ontology/objects/SekaiShushuDomain.ts",
+      "sha256": "07c02953efa6452b145b378a2ef51a935fe6ee98145dceab90b8bd9d10eaf75e"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}
